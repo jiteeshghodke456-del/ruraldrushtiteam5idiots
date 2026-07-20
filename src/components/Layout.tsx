@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
-import { LayoutDashboard, Smartphone, Wifi, WifiOff, Languages } from 'lucide-react';
+import { LayoutDashboard, Building2, Smartphone, Wifi, WifiOff, Languages } from 'lucide-react';
 import { useI18n, LANGUAGES, Lang } from '../i18n/i18n';
 
 function useOnline() {
@@ -34,6 +34,7 @@ export function Layout() {
           </Link>
           <nav className="ml-2 flex items-center gap-1">
             <NavLink to="/officer" className={navCls}><LayoutDashboard size={15} /> <span className="hidden sm:inline">{t('nav.officer', 'Field Officer')}</span></NavLink>
+            <NavLink to="/hq" className={navCls}><Building2 size={15} /> <span className="hidden sm:inline">{t('nav.hq', 'NABARD HQ')}</span></NavLink>
             <NavLink to="/me" className={navCls}><Smartphone size={15} /> <span className="hidden sm:inline">{t('nav.me', 'My Enterprise')}</span></NavLink>
           </nav>
           <div className="ml-auto flex items-center gap-2">

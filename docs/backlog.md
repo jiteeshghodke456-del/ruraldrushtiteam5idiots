@@ -17,3 +17,4 @@ One line per item: `[severity][area] what's wrong — pointer`.
 - [med][data] Onboarding KYC extras (age/gender/family/mobile/years/assets) are stashed in localStorage (drishti.kyc.*), not yet in the Enterprise model or credit scoring — migrate to Supabase and factor asset value into headroom. (src/views/entrepreneur/Onboarding.tsx)
 - [low][ux] Spoken-number parser covers English + common Hindi words; extend to more Indic number words. (src/lib/numberParse.ts)
 - [med][arch] Remaining phases pending: Supabase backend+sync (needs dedicated project), live external data (Open-Meteo/Agmarknet), full officer/landing i18n, deploy automation, pitch refresh.
+- [med][i18n] NABARD-HQ view (src/views/HQView.tsx) and officer dashboard are English-only — extend i18n coverage. (Phase 6)

@@ -8,6 +8,7 @@ import { EnterpriseDetail } from './views/officer/EnterpriseDetail';
 import { EntrepreneurApp } from './views/entrepreneur/EntrepreneurApp';
 import { DataEntry } from './views/entrepreneur/DataEntry';
 import { Onboarding } from './views/entrepreneur/Onboarding';
+import { HQView } from './views/HQView';
 
 export function App() {
   return (
@@ -19,6 +20,7 @@ export function App() {
               <Route path="/" element={<Landing />} />
               <Route path="/officer" element={<OfficerDashboard />} />
               <Route path="/officer/:id" element={<EnterpriseDetail />} />
+              <Route path="/hq" element={<HQView />} />
               <Route path="/me" element={<EntrepreneurApp />} />
               <Route path="/me/entry" element={<DataEntry />} />
               <Route path="/onboard" element={<Onboarding />} />
