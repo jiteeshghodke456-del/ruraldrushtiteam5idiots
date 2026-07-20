@@ -18,3 +18,8 @@ One line per item: `[severity][area] what's wrong — pointer`.
 - [low][ux] Spoken-number parser covers English + common Hindi words; extend to more Indic number words. (src/lib/numberParse.ts)
 - [med][arch] Remaining phases pending: Supabase backend+sync (needs dedicated project), live external data (Open-Meteo/Agmarknet), full officer/landing i18n, deploy automation, pitch refresh.
 - [med][i18n] NABARD-HQ view (src/views/HQView.tsx) and officer dashboard are English-only — extend i18n coverage. (Phase 6)
+
+## Phase 4 (external data — weather live)
+- [med][integration] Live weather is wired (Open-Meteo, keyless) but the fetch path is unverified in this headless env — QA in a browser (online + airplane-mode). (src/services/weather.ts)
+- [med][integration] Mandi/commodity prices (Agmarknet / data.gov.in) not yet wired — add a market signal (bundled snapshot + optional VITE_DATA_GOV_KEY) mirroring LiveWeather. (src/services/market.ts — to build)
+- [low][engine] Weather is shown as an additive advisory; optionally feed live climate stress into risk.ts as a small, clearly-labelled adjustment (kept off by default to preserve deterministic demo).

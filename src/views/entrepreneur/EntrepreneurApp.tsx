@@ -6,6 +6,7 @@ import { useI18n, isRtl } from '../../i18n/i18n';
 import { wt } from '../../i18n/wizard';
 import { SECTORS } from '../../data/sectors';
 import { Card } from '../../components/ui';
+import { LiveWeather } from '../../components/LiveWeather';
 import { CashFlowChart } from '../../components/charts';
 import { inr, inrCompact } from '../../lib/format';
 import type { RiskBand } from '../../lib/types';
@@ -83,6 +84,9 @@ export function EntrepreneurApp() {
           </ul>
         </Card>
       )}
+
+      {/* Live climate signal */}
+      <LiveWeather e={e} />
 
       {/* Suggestions */}
       <Card className="p-4">
