@@ -5,11 +5,22 @@ import { hashString, mulberry32, noise } from '../lib/prng';
 import { addMonths, monthLabel } from '../lib/format';
 import { ANCHOR_MONTH, HISTORY_MONTHS, ENTERPRISE_COUNT, RETENTION } from './config';
 
-const SECTOR_KEYS: Sector[] = ['dairy', 'poultry', 'food_processing', 'handicrafts', 'rural_retail'];
+// Cycle through all 15 sectors so the officer / NABARD dashboards show the full
+// rural economy (the deep-modelled six recur first for calibrated headline data).
+const SECTOR_KEYS: Sector[] = [
+  'dairy', 'poultry', 'food_processing', 'handicrafts', 'rural_retail', 'goat_sheep',
+  'fish_farming', 'farm_machinery_rental', 'nursery_horticulture', 'mills',
+  'rural_transport', 'beekeeping', 'bamboo_forest', 'shg_enterprise', 'fpo_aggregation',
+];
 const TYPE_POOL: EntityType[] = ['SHG', 'SHG', 'SHG', 'Individual', 'Individual', 'Individual', 'FPO'];
 
+// Typical per-transaction ticket size (₹) — used only to synthesise a plausible
+// count of digital (UPI-proxy) transactions from monthly inflow.
 const AVG_TICKET: Record<Sector, number> = {
   dairy: 320, poultry: 1200, food_processing: 850, handicrafts: 1600, rural_retail: 170,
+  goat_sheep: 4500, fish_farming: 900, farm_machinery_rental: 1800, nursery_horticulture: 250,
+  mills: 700, rural_transport: 1500, beekeeping: 600, bamboo_forest: 500,
+  shg_enterprise: 400, fpo_aggregation: 5200,
 };
 const BASE_BY_TYPE: Record<EntityType, number> = { SHG: 78000, FPO: 460000, Individual: 46000 };
 

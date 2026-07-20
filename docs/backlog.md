@@ -9,3 +9,11 @@ One line per item: `[severity][area] what's wrong — pointer`.
 - [med][i18n] UI chrome is translated to English + top 10 Indian languages; machine-drafted translations need native-speaker review before production, and dynamically generated engine text (risk flags, suggestions, credit rationale) is still English. (src/i18n/i18n.tsx)
 - [low][a11y] Add ARIA labels to the risk gauge/charts and keyboard focus states for the table rows.
 - [low][ux] Data-entry synthesises a history from averages; allow entering the last 3–6 real monthly figures for a sharper forecast. (src/data/entry.ts)
+
+## Phase 1–3 build (15 sectors + voice/icon onboarding)
+- [med][data] 9 of 15 sectors use a generic `template:true` profile — field-calibrate seasonality/sensitivities for fish_farming, farm_machinery_rental, nursery_horticulture, mills, rural_transport, beekeeping, bamboo_forest, shg_enterprise, fpo_aggregation. (src/data/sectors.ts)
+- [high][voice] STT/TTS uses the browser Web Speech API (offline, Chromium/Edge only) — wire Hugging Face Indic STT/TTS over HTTPS (VITE_HF_TOKEN) as the online upgrade, Web Speech as fallback. (src/services/speech.ts)
+- [med][i18n] Wizard strings translated for en/hi/mr only; add bn/te/ta/gu/ur/kn/or/ml (English fallback works meanwhile). (src/i18n/wizard.ts)
+- [med][data] Onboarding KYC extras (age/gender/family/mobile/years/assets) are stashed in localStorage (drishti.kyc.*), not yet in the Enterprise model or credit scoring — migrate to Supabase and factor asset value into headroom. (src/views/entrepreneur/Onboarding.tsx)
+- [low][ux] Spoken-number parser covers English + common Hindi words; extend to more Indic number words. (src/lib/numberParse.ts)
+- [med][arch] Remaining phases pending: Supabase backend+sync (needs dedicated project), live external data (Open-Meteo/Agmarknet), full officer/landing i18n, deploy automation, pitch refresh.

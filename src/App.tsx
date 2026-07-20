@@ -7,6 +7,7 @@ import { OfficerDashboard } from './views/officer/OfficerDashboard';
 import { EnterpriseDetail } from './views/officer/EnterpriseDetail';
 import { EntrepreneurApp } from './views/entrepreneur/EntrepreneurApp';
 import { DataEntry } from './views/entrepreneur/DataEntry';
+import { Onboarding } from './views/entrepreneur/Onboarding';
 
 export function App() {
   return (
@@ -20,6 +21,7 @@ export function App() {
               <Route path="/officer/:id" element={<EnterpriseDetail />} />
               <Route path="/me" element={<EntrepreneurApp />} />
               <Route path="/me/entry" element={<DataEntry />} />
+              <Route path="/onboard" element={<Onboarding />} />
             </Route>
           </Routes>
         </HashRouter>

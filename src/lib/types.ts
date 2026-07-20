@@ -2,12 +2,24 @@
 // Drishti domain model
 // ---------------------------------------------------------------------------
 
+// 15 rural micro-enterprise sectors. The first six are modelled in depth
+// (calibrated seasonality/sensitivities); the rest use a documented template.
 export type Sector =
   | 'dairy'
   | 'poultry'
   | 'food_processing'
   | 'handicrafts'
-  | 'rural_retail';
+  | 'rural_retail'
+  | 'goat_sheep'
+  | 'fish_farming'
+  | 'farm_machinery_rental'
+  | 'nursery_horticulture'
+  | 'mills'
+  | 'rural_transport'
+  | 'beekeeping'
+  | 'bamboo_forest'
+  | 'shg_enterprise'
+  | 'fpo_aggregation';
 
 export type EntityType = 'SHG' | 'FPO' | 'Individual';
 

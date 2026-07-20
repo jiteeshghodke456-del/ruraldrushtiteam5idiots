@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { mean } from '../../lib/stats';
-import { CheckCircle2, AlertTriangle, AlertOctagon, Pencil, Banknote, Lightbulb, ChevronDown } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, AlertOctagon, Pencil, Banknote, Lightbulb, ChevronDown, Mic } from 'lucide-react';
 import { useStore } from '../../lib/store';
 import { useI18n, isRtl } from '../../i18n/i18n';
+import { wt } from '../../i18n/wizard';
 import { SECTORS } from '../../data/sectors';
 import { Card } from '../../components/ui';
 import { CashFlowChart } from '../../components/charts';
@@ -112,8 +113,11 @@ export function EntrepreneurApp() {
         )}
       </Card>
 
-      <Link to="/me/entry" className="flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">
-        <Pencil size={16} /> {t('me.update', 'Update my numbers')}
+      <Link to="/onboard" className="flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-3 text-base font-bold text-white shadow-sm hover:bg-brand-800">
+        <Mic size={18} /> {wt(lang, 'w.addBusiness')}
+      </Link>
+      <Link to="/me/entry" className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50">
+        <Pencil size={15} /> {t('me.update', 'Update my numbers')}
       </Link>
     </div>
   );
