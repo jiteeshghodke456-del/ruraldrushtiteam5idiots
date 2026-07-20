@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { Building2, MapPin, AlertTriangle, Banknote, Activity, TrendingUp, TrendingDown, Minus, ShieldCheck } from 'lucide-react';
 import { useStore } from '../lib/store';
+import { useI18n } from '../i18n/i18n';
+import { wt } from '../i18n/wizard';
 import { SECTORS } from '../data/sectors';
 import type { Assessment, RiskBand } from '../lib/types';
 import { Card, RiskPill, RISK } from '../components/ui';
@@ -76,6 +78,7 @@ function Kpi({ icon, label, value, sub, tone = 'slate' }: any) {
 
 export function HQView() {
   const { enterprises, assessments } = useStore();
+  const { lang } = useI18n();
   const rows = useMemo(() => enterprises.map((e) => assessments[e.id]), [enterprises, assessments]);
 
   const districts = useMemo(
@@ -119,7 +122,7 @@ export function HQView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">NABARD-HQ · Rural economic intelligence</h1>
+        <h1 className="text-2xl font-bold text-slate-900">{wt(lang, 'app.hqTitle')}</h1>
         <p className="text-sm text-slate-500">
           Portfolio-wide foresight across {totals.n} enterprises · {totals.districts} districts · {totals.states} states —
           the same explainable engine, aggregated for policy and refinance decisions.
@@ -127,17 +130,17 @@ export function HQView() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Kpi icon={<Building2 size={18} />} label="Enterprises monitored" value={totals.n} sub={`${totals.districts} districts · ${totals.states} states`} tone="brand" />
-        <Kpi icon={<Activity size={18} />} label="Portfolio risk index" value={`${totals.avgRisk}/100`} sub={<RiskPill band={bandOf(totals.avgRisk)} />} tone="amber" />
-        <Kpi icon={<AlertTriangle size={18} />} label="Predicted stress" value={totals.high} sub={`${inrCompact(totals.atRisk)} exposure at risk`} tone="red" />
-        <Kpi icon={<ShieldCheck size={18} />} label="Credit demand supportable" value={inrCompact(totals.demand)} sub="new lending headroom" tone="emerald" />
+        <Kpi icon={<Building2 size={18} />} label={wt(lang, 'app.monitored')} value={totals.n} sub={`${totals.districts} districts · ${totals.states} states`} tone="brand" />
+        <Kpi icon={<Activity size={18} />} label={wt(lang, 'app.riskIndex')} value={`${totals.avgRisk}/100`} sub={<RiskPill band={bandOf(totals.avgRisk)} />} tone="amber" />
+        <Kpi icon={<AlertTriangle size={18} />} label={wt(lang, 'app.predictedStress')} value={totals.high} sub={`${inrCompact(totals.atRisk)} exposure at risk`} tone="red" />
+        <Kpi icon={<ShieldCheck size={18} />} label={wt(lang, 'app.creditDemand')} value={inrCompact(totals.demand)} sub="new lending headroom" tone="emerald" />
       </div>
 
       {/* District risk heatmap */}
       <div>
         <div className="mb-3 flex items-center gap-2">
           <MapPin size={16} className="text-brand-600" />
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">District risk heatmap</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">{wt(lang, 'app.heatmap')}</h2>
         </div>
         <Card className="overflow-hidden">
           <div className="scroll-thin overflow-x-auto">
@@ -175,7 +178,7 @@ export function HQView() {
       <div>
         <div className="mb-3 flex items-center gap-2">
           <Activity size={16} className="text-brand-600" />
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">Sector-wise trends</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">{wt(lang, 'app.sectorTrends')}</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {sectors.map((s) => {
@@ -203,7 +206,7 @@ export function HQView() {
         <div>
           <div className="mb-3 flex items-center gap-2">
             <AlertTriangle size={16} className="text-red-600" />
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">Early-warning clusters</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">{wt(lang, 'app.clusters')}</h2>
             <span className="text-xs text-slate-400">concentrated stress — target interventions here</span>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -7,6 +7,11 @@ import type { Lang } from './i18n';
 type Dict = Record<string, string>;
 
 const EN: Dict = {
+  'app.officerTitle': 'Portfolio risk dashboard', 'app.hqTitle': 'NABARD-HQ · Rural economic intelligence',
+  'app.queue': 'Early warning queue', 'app.heatmap': 'District risk heatmap', 'app.sectorTrends': 'Sector-wise trends',
+  'app.clusters': 'Early-warning clusters', 'app.monitored': 'Enterprises monitored', 'app.highRisk': 'High-risk now',
+  'app.exposure': 'Loan exposure at risk', 'app.creditReady': 'Credit-ready', 'app.riskIndex': 'Portfolio risk index',
+  'app.predictedStress': 'Predicted stress', 'app.creditDemand': 'Credit demand supportable',
   'w.hello': 'Welcome. Choose your language.',
   'w.chooseLanguage': 'Choose your language',
   'w.chooseBusiness': 'What is your business?',
@@ -38,6 +43,11 @@ const EN: Dict = {
 };
 
 const HI: Dict = {
+  'app.officerTitle': 'पोर्टफोलियो जोखिम डैशबोर्ड', 'app.hqTitle': 'नाबार्ड मुख्यालय · ग्रामीण आर्थिक विश्लेषण',
+  'app.queue': 'प्रारंभिक चेतावनी सूची', 'app.heatmap': 'ज़िला जोखिम हीटमैप', 'app.sectorTrends': 'क्षेत्रवार रुझान',
+  'app.clusters': 'प्रारंभिक चेतावनी समूह', 'app.monitored': 'निगरानी में उद्यम', 'app.highRisk': 'उच्च जोखिम अभी',
+  'app.exposure': 'जोखिम में ऋण राशि', 'app.creditReady': 'ऋण के लिए तैयार', 'app.riskIndex': 'पोर्टफोलियो जोखिम सूचकांक',
+  'app.predictedStress': 'अनुमानित दबाव', 'app.creditDemand': 'समर्थन योग्य ऋण मांग',
   'w.hello': 'स्वागत है। अपनी भाषा चुनें।',
   'w.chooseLanguage': 'अपनी भाषा चुनें',
   'w.chooseBusiness': 'आपका व्यवसाय क्या है?',
@@ -69,6 +79,11 @@ const HI: Dict = {
 };
 
 const MR: Dict = {
+  'app.officerTitle': 'पोर्टफोलिओ जोखीम डॅशबोर्ड', 'app.hqTitle': 'नाबार्ड मुख्यालय · ग्रामीण आर्थिक विश्लेषण',
+  'app.queue': 'पूर्व-सूचना यादी', 'app.heatmap': 'जिल्हा जोखीम हीटमॅप', 'app.sectorTrends': 'क्षेत्रनिहाय कल',
+  'app.clusters': 'पूर्व-सूचना समूह', 'app.monitored': 'निरीक्षणाखालील उद्योग', 'app.highRisk': 'उच्च जोखीम आता',
+  'app.exposure': 'जोखमीतील कर्ज रक्कम', 'app.creditReady': 'कर्जासाठी तयार', 'app.riskIndex': 'पोर्टफोलिओ जोखीम निर्देशांक',
+  'app.predictedStress': 'अंदाजित ताण', 'app.creditDemand': 'शक्य कर्ज मागणी',
   'w.hello': 'स्वागत आहे. तुमची भाषा निवडा.',
   'w.chooseLanguage': 'तुमची भाषा निवडा',
   'w.chooseBusiness': 'तुमचा व्यवसाय काय आहे?',

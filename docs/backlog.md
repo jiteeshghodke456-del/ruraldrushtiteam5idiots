@@ -28,3 +28,4 @@ One line per item: `[severity][area] what's wrong — pointer`.
 ## Phase 5 (backend — Supabase REST, activates on keys)
 - [med][backend] Backend (persist + sync + KYC) activates only when VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY are set and 0001_init.sql is run — verify the live path once a dedicated project is connected. (src/services/supabase.ts)
 - [high][security] RLS in 0001_init.sql is demo-grade (anon read/write) — add auth (magic-link / officer login) + per-owner & per-officer row scoping before any real deployment. (supabase/migrations/0001_init.sql)
+- [med][i18n] Officer dashboard + HQ titles/KPIs/headers now translate for hi/mr; other languages + table cells/engine text still English (native review pending). (src/i18n/wizard.ts)

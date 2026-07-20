@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, AlertTriangle, Users, Banknote, ShieldCheck, ChevronRight, TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import { useStore } from '../../lib/store';
+import { useI18n } from '../../i18n/i18n';
+import { wt } from '../../i18n/wizard';
 import { SECTOR_LIST, SECTORS } from '../../data/sectors';
 import type { Assessment, RiskBand, Sector } from '../../lib/types';
 import { Card, RiskPill, RISK, Stat } from '../../components/ui';
@@ -29,6 +31,7 @@ function Kpi({ icon, label, value, sub, tone = 'slate' }: any) {
 
 export function OfficerDashboard() {
   const { enterprises, assessments } = useStore();
+  const { lang } = useI18n();
   const [sector, setSector] = useState<Sector | 'all'>('all');
   const [band, setBand] = useState<RiskBand | 'all'>('all');
   const [q, setQ] = useState('');
@@ -63,15 +66,15 @@ export function OfficerDashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Portfolio risk dashboard</h1>
+        <h1 className="text-2xl font-bold text-slate-900">{wt(lang, 'app.officerTitle')}</h1>
         <p className="text-sm text-slate-500">{kpi.total} rural micro-enterprises across {new Set(rows.map((r) => r.enterprise.district)).size} districts · early warning &amp; credit monitoring</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Kpi icon={<Users size={18} />} label="Enterprises monitored" value={kpi.total} sub={`${kpi.low} stable · ${kpi.medium} watch · ${kpi.high} high`} tone="brand" />
-        <Kpi icon={<AlertTriangle size={18} />} label="High-risk now" value={kpi.high} sub="need intervention this month" tone="red" />
-        <Kpi icon={<Banknote size={18} />} label="Loan exposure at risk" value={inrCompact(kpi.atRisk)} sub="outstanding in high-risk units" tone="amber" />
-        <Kpi icon={<ShieldCheck size={18} />} label="Credit-ready" value={kpi.ready} sub={`≈ ${inrCompact(kpi.eligible)} new credit supportable`} tone="emerald" />
+        <Kpi icon={<Users size={18} />} label={wt(lang, 'app.monitored')} value={kpi.total} sub={`${kpi.low} stable · ${kpi.medium} watch · ${kpi.high} high`} tone="brand" />
+        <Kpi icon={<AlertTriangle size={18} />} label={wt(lang, 'app.highRisk')} value={kpi.high} sub="need intervention this month" tone="red" />
+        <Kpi icon={<Banknote size={18} />} label={wt(lang, 'app.exposure')} value={inrCompact(kpi.atRisk)} sub="outstanding in high-risk units" tone="amber" />
+        <Kpi icon={<ShieldCheck size={18} />} label={wt(lang, 'app.creditReady')} value={kpi.ready} sub={`≈ ${inrCompact(kpi.eligible)} new credit supportable`} tone="emerald" />
       </div>
 
       {/* Risk distribution */}
@@ -97,7 +100,7 @@ export function OfficerDashboard() {
         <div>
           <div className="mb-3 flex items-center gap-2">
             <AlertTriangle size={16} className="text-red-600" />
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">Early warning queue</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">{wt(lang, 'app.queue')}</h2>
             <span className="text-xs text-slate-400">act this month</span>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
