@@ -22,7 +22,7 @@ export function buildSuggestions(
     out.push({
       id: 'dscr', tag: 'credit', urgency: risk.dscr < 1 ? 'high' : 'medium',
       title: risk.dscr < 1 ? 'Restructure the loan — repayment exceeds surplus' : 'Ease repayment pressure',
-      detail: `Debt-service coverage is ${risk.dscr.toFixed(2)}×. Consider extending the tenure or aligning EMIs to your harvest / festival income months so repayments land when cash is strongest.`,
+      detail: `Debt service coverage is ${risk.dscr.toFixed(2)}×. Consider extending the tenure or aligning EMIs to your harvest / festival income months so repayments land when cash is strongest.`,
     });
   }
   if (byKey.market && byKey.market.severity !== 'low') {

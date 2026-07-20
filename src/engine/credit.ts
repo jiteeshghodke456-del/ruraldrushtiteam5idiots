@@ -2,7 +2,7 @@ import type { Enterprise, Forecast, RiskAssessment, CreditReadiness } from '../l
 import { mean, std, clamp } from '../lib/stats';
 import { inrCompact } from '../lib/format';
 
-// Turns cash-flow strength into a bank-facing credit signal — the bridge from
+// Turns cash flow strength into a bank-facing credit signal — the bridge from
 // "monitoring" to NABARD's goal of *enhanced credit flow* to rural enterprises.
 export function assessCredit(ent: Enterprise, forecast: Forecast, risk: RiskAssessment): CreditReadiness {
   const emi = ent.monthlyEmi;

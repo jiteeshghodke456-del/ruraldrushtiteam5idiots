@@ -5,7 +5,7 @@ import { addMonths, monthLabel } from '../lib/format';
 import { mean, std, slope, clamp } from '../lib/stats';
 
 // Explainable forecast: deseasonalise -> level + linear trend -> re-apply
-// seasonality with exogenous market (input-cost drift) & climate adjustments.
+// seasonality with exogenous market (input cost drift) & climate adjustments.
 // Chosen over a black box because field officers must trust & explain the number.
 export function forecastCashFlow(ent: Enterprise, horizon = FORECAST_HORIZON): Forecast {
   const prof = SECTORS[ent.sector];

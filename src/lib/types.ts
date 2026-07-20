@@ -13,7 +13,7 @@ export type EntityType = 'SHG' | 'FPO' | 'Individual';
 
 export type RiskBand = 'low' | 'medium' | 'high';
 
-/** One month of cash-flow data — actual (history) or projected (forecast). */
+/** One month of cash flow data — actual (history) or projected (forecast). */
 export interface MonthPoint {
   month: string;        // 'YYYY-MM'
   label: string;        // 'Aug 25'
@@ -67,12 +67,12 @@ export interface RiskAssessment {
   score: number;          // 0-100, higher = riskier
   band: RiskBand;
   drivers: RiskDriver[];
-  flags: string[];        // triggered early-warning signals
+  flags: string[];        // triggered early warning signals
   dscr: number;           // debt service coverage ratio
   summary: string;
 }
 
-/** Turns cash-flow strength into a bank-facing credit signal (NABARD value #1/#2). */
+/** Turns cash flow strength into a bank-facing credit signal (NABARD value #1/#2). */
 export interface CreditReadiness {
   score: number;              // 0-100, higher = more credit-ready
   band: RiskBand;             // low/medium/high readiness (reuse band scale)

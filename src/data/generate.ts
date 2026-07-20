@@ -57,7 +57,7 @@ function buildHistory(
   let balance = startBalance;
   const shockAt = HISTORY_MONTHS - 3;
 
-  // EMI sized to a target debt-service coverage ratio => realistic repayment load.
+  // EMI sized to a target debt service coverage ratio => realistic repayment load.
   const opSurplusApprox = base * (0.94 - prof.inputCostShare);
   const emi = round(Math.max(opSurplusApprox / p.targetDSCR, 0), 100);
 

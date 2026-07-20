@@ -114,7 +114,7 @@ export function EnterpriseDetail() {
 
           {risk.flags.length > 0 && (
             <Card className="p-5">
-              <SectionTitle>Early-warning flags</SectionTitle>
+              <SectionTitle>Early warning flags</SectionTitle>
               <ul className="space-y-2">
                 {risk.flags.map((f, i) => (
                   <li key={i} className="flex items-start gap-2 rounded-lg bg-red-50 p-2.5 text-xs text-red-800">

@@ -64,7 +64,7 @@ export function OfficerDashboard() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Portfolio risk dashboard</h1>
-        <p className="text-sm text-slate-500">{kpi.total} rural micro-enterprises across {new Set(rows.map((r) => r.enterprise.district)).size} districts · early-warning &amp; credit monitoring</p>
+        <p className="text-sm text-slate-500">{kpi.total} rural micro-enterprises across {new Set(rows.map((r) => r.enterprise.district)).size} districts · early warning &amp; credit monitoring</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -92,12 +92,12 @@ export function OfficerDashboard() {
         </div>
       </Card>
 
-      {/* Early-warning queue */}
+      {/* Early warning queue */}
       {queue.length > 0 && (
         <div>
           <div className="mb-3 flex items-center gap-2">
             <AlertTriangle size={16} className="text-red-600" />
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">Early-warning queue</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-600">Early warning queue</h2>
             <span className="text-xs text-slate-400">act this month</span>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

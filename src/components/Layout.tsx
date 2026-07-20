@@ -29,7 +29,7 @@ export function Layout() {
             <img src="./icon.svg" alt="Drishti" className="h-8 w-8 rounded-lg" />
             <div className="leading-tight">
               <div className="text-[15px] font-bold text-slate-800">Drishti</div>
-              <div className="hidden text-[10px] text-slate-400 sm:block">Rural Cash-Flow Foresight</div>
+              <div className="hidden text-[10px] text-slate-400 sm:block">Rural Cash Flow Foresight</div>
             </div>
           </Link>
           <nav className="ml-2 flex items-center gap-1">
@@ -59,7 +59,7 @@ export function Layout() {
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6"><Outlet /></main>
       <footer className="mx-auto max-w-6xl px-4 py-8 text-center text-xs text-slate-400">
-        Drishti · AI cash-flow foresight &amp; early-warning for rural micro-enterprises · Prototype for NABARD Hackathon @ GFF 2026
+        Drishti · AI cash flow foresight &amp; early warning for rural micro-enterprises · Prototype for NABARD Hackathon @ GFF 2026
       </footer>
     </div>
   );

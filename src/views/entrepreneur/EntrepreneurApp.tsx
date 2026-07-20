@@ -12,7 +12,7 @@ import type { RiskBand } from '../../lib/types';
 const STATUS: Record<RiskBand, { en: string; icon: React.ReactNode; grad: string; text: string }> = {
   low: { en: 'Healthy', icon: <CheckCircle2 />, grad: 'from-emerald-500 to-emerald-600', text: 'Your cash flow looks stable for the coming months.' },
   medium: { en: 'Watch closely', icon: <AlertTriangle />, grad: 'from-amber-500 to-amber-600', text: 'Some early warning signs — act on the tips below.' },
-  high: { en: 'Needs attention', icon: <AlertOctagon />, grad: 'from-red-500 to-red-600', text: 'Cash-flow stress ahead. Please act on these actions soon.' },
+  high: { en: 'Needs attention', icon: <AlertOctagon />, grad: 'from-red-500 to-red-600', text: 'Cash flow stress ahead. Please act on these actions soon.' },
 };
 
 export function EntrepreneurApp() {
@@ -42,7 +42,7 @@ export function EntrepreneurApp() {
       <div className={`rounded-2xl bg-gradient-to-br ${st.grad} p-5 text-white shadow-sm`}>
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs font-medium uppercase tracking-wide opacity-80">{t('me.health', 'Cash-flow health')}</div>
+            <div className="text-xs font-medium uppercase tracking-wide opacity-80">{t('me.health', 'Cash flow health')}</div>
             <div className="mt-0.5 text-2xl font-bold">{riskLabel}</div>
           </div>
           <div className="opacity-90">{st.icon}</div>
