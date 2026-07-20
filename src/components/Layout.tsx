@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
 import { LayoutDashboard, Smartphone, Wifi, WifiOff, Languages } from 'lucide-react';
-import { useI18n } from '../i18n/i18n';
+import { useI18n, LANGUAGES, Lang } from '../i18n/i18n';
 
 function useOnline() {
   const [online, setOnline] = useState(() => navigator.onLine);
@@ -37,12 +37,18 @@ export function Layout() {
             <NavLink to="/me" className={navCls}><Smartphone size={15} /> <span className="hidden sm:inline">{t('nav.me', 'My Enterprise')}</span></NavLink>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <button
-              onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
-              title="Toggle language">
-              <Languages size={14} /> {lang === 'en' ? 'हिंदी' : 'EN'}
-            </button>
+            <label className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white pl-2 pr-1 text-slate-500 focus-within:border-brand-400" title="Choose language">
+              <Languages size={14} className="shrink-0" />
+              <select
+                value={lang}
+                onChange={(e) => setLang(e.target.value as Lang)}
+                aria-label="Language"
+                className="max-w-[8.5rem] cursor-pointer bg-transparent py-1.5 pr-1 text-xs font-medium text-slate-700 outline-none">
+                {LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>{l.native}{l.code !== 'en' ? ` · ${l.en}` : ''}</option>
+                ))}
+              </select>
+            </label>
             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold ${online ? 'bg-slate-100 text-slate-500' : 'bg-emerald-50 text-emerald-700'}`}
               title="Works fully offline — no data leaves the device">
               {online ? <Wifi size={12} /> : <WifiOff size={12} />}

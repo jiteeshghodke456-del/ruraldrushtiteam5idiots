@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
 import { mean } from '../../lib/stats';
-import {
-  CheckCircle2, AlertTriangle, AlertOctagon, Pencil, Banknote, Lightbulb, ChevronDown,
-} from 'lucide-react';
+import { CheckCircle2, AlertTriangle, AlertOctagon, Pencil, Banknote, Lightbulb, ChevronDown } from 'lucide-react';
 import { useStore } from '../../lib/store';
-import { useI18n } from '../../i18n/i18n';
+import { useI18n, isRtl } from '../../i18n/i18n';
 import { SECTORS } from '../../data/sectors';
 import { Card } from '../../components/ui';
 import { CashFlowChart } from '../../components/charts';
@@ -24,19 +22,20 @@ export function EntrepreneurApp() {
   const { enterprise: e, forecast, risk, credit, suggestions } = a;
   const prof = SECTORS[e.sector];
   const st = STATUS[risk.band];
-  const riskLabel = t(`risk.${risk.band}`, `${st.en}`);
+  const riskLabel = t(`risk.${risk.band}`, st.en);
   const avgIncome = Math.round(mean(forecast.points.map((p) => p.inflow)));
   const avgExpense = Math.round(mean(forecast.points.map((p) => p.outflow + p.emi)));
+  const dir = isRtl(lang) ? 'rtl' : 'ltr';
 
   return (
-    <div className="mx-auto max-w-md space-y-4">
+    <div dir={dir} lang={lang} className="mx-auto max-w-md space-y-4">
       {/* Enterprise switcher (demo convenience) */}
       <div className="relative">
         <select value={myId} onChange={(ev) => setMyId(ev.target.value)}
           className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 outline-none focus:border-brand-400">
           {enterprises.map((x) => <option key={x.id} value={x.id}>{SECTORS[x.sector].emoji} {x.name}</option>)}
         </select>
-        <ChevronDown size={16} className="pointer-events-none absolute right-3 top-3 text-slate-400" />
+        <ChevronDown size={16} className="pointer-events-none absolute right-3 top-3 text-slate-400 rtl:left-3 rtl:right-auto" />
       </div>
 
       {/* Status hero */}
@@ -48,7 +47,7 @@ export function EntrepreneurApp() {
           </div>
           <div className="opacity-90">{st.icon}</div>
         </div>
-        <p className="mt-2 text-sm opacity-90">{lang === 'en' ? st.text : ''}</p>
+        <p className="mt-2 text-sm opacity-90">{t('status.' + risk.band, st.text)}</p>
         <div className="mt-3 flex items-center gap-2 text-xs opacity-90">
           <span>{prof.emoji} {prof.name}</span><span>·</span><span>{e.district}</span>
         </div>
@@ -57,7 +56,7 @@ export function EntrepreneurApp() {
       {/* Forecast */}
       <Card className="p-4">
         <div className="mb-1 text-sm font-semibold text-slate-700">{t('me.forecast', 'Next 6 months')}</div>
-        <CashFlowChart a={a} height={200} />
+        <div dir="ltr"><CashFlowChart a={a} height={200} /></div>
         <div className="mt-2 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-lg bg-slate-50 p-2">
             <div className="text-[10px] uppercase text-slate-400">{t('me.expectedIncome', 'Income / mo')}</div>
@@ -79,7 +78,7 @@ export function EntrepreneurApp() {
         <Card className="p-4">
           <div className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-700"><AlertTriangle size={15} className="text-amber-500" /> {t('me.alerts', 'Alerts')}</div>
           <ul className="space-y-1.5">
-            {risk.flags.map((f, i) => <li key={i} className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{f}</li>)}
+            {risk.flags.map((f, i) => <li key={i} dir="ltr" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{f}</li>)}
           </ul>
         </Card>
       )}
@@ -89,7 +88,7 @@ export function EntrepreneurApp() {
         <div className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-700"><Lightbulb size={15} className="text-brand-600" /> {t('me.suggestions', 'What you can do')}</div>
         <div className="space-y-2">
           {suggestions.map((s) => (
-            <div key={s.id} className="rounded-lg border border-slate-100 p-3">
+            <div key={s.id} dir="ltr" className="rounded-lg border border-slate-100 p-3">
               <div className="text-sm font-semibold text-slate-800">{s.title}</div>
               <div className="mt-0.5 text-xs text-slate-500">{s.detail}</div>
             </div>
@@ -104,9 +103,12 @@ export function EntrepreneurApp() {
           <span className="text-lg font-bold text-emerald-600">{credit.score}/100</span>
         </div>
         {credit.eligibleLoan > 0 ? (
-          <p className="mt-1 text-xs text-slate-600">{t('me.eligibleLoan', 'You could qualify for about')} <strong className="text-emerald-700">{inr(credit.eligibleLoan)}</strong> {lang === 'en' ? 'in additional credit.' : 'अतिरिक्त ऋण।'} {credit.rationale}</p>
+          <p className="mt-1 text-xs text-slate-600">
+            {t('me.eligibleLoanLabel', 'Possible additional credit')}: <strong className="text-emerald-700">{inr(credit.eligibleLoan)}</strong>
+            <span dir="ltr"> — {credit.rationale}</span>
+          </p>
         ) : (
-          <p className="mt-1 text-xs text-slate-600">{credit.rationale}</p>
+          <p className="mt-1 text-xs text-slate-600" dir="ltr">{credit.rationale}</p>
         )}
       </Card>
 

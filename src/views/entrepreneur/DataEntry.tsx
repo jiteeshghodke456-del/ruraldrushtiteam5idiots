@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Save } from 'lucide-react';
 import { useStore } from '../../lib/store';
-import { useI18n } from '../../i18n/i18n';
+import { useI18n, isRtl } from '../../i18n/i18n';
 import { SECTOR_LIST } from '../../data/sectors';
 import { enterpriseFromEntry, EntryInput } from '../../data/entry';
 import { Card } from '../../components/ui';
@@ -12,7 +12,7 @@ const num = (v: string) => Math.max(0, Number(v.replace(/[^0-9]/g, '')) || 0);
 
 export function DataEntry() {
   const { addEnterprise } = useStore();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const nav = useNavigate();
   const [f, setF] = useState<EntryInput>({
     name: '', owner: '', type: 'SHG', sector: 'dairy', district: '', state: '',
@@ -37,7 +37,7 @@ export function DataEntry() {
   const inputCls = 'w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100';
 
   return (
-    <div className="mx-auto max-w-md space-y-4">
+    <div dir={isRtl(lang) ? 'rtl' : 'ltr'} lang={lang} className="mx-auto max-w-md space-y-4">
       <Link to="/me" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-brand-700"><ArrowLeft size={15} /> Back</Link>
       <div>
         <h1 className="text-xl font-bold text-slate-900">{t('entry.title', 'Enter my numbers')}</h1>

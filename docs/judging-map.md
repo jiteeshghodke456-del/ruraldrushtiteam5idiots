@@ -28,7 +28,7 @@
 | Works offline / low-network | ✅ 100% client-side + PWA precache |
 | Mock / simulated datasets | ✅ Seeded generator, 54 enterprises |
 | No sensitive personal data | ✅ Enterprise-level aggregate signals only |
-| Multilingual (optional) | ✅ English + Hindi toggle |
+| Multilingual (optional) | ✅ English + top 10 Indian languages |
 
 ## Beyond the brief (why we win)
 

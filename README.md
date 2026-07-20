@@ -57,7 +57,7 @@ The built app is a **PWA** — after the first load it works with **no network**
   credit-readiness, and recommended actions
 
 **Micro-entrepreneur app** (`/me`)
-- Plain-language, **multilingual (EN/हिंदी)** cash-flow health
+- Plain-language, **multilingual (11 Indian languages)** cash-flow health
 - 6-month forecast, upcoming risky months, alerts, and clear actions
 - "How much credit could I qualify for?"
 - **Data entry** (`/me/entry`) — enter savings/loans, income & expenses → instant analysis
@@ -83,7 +83,7 @@ deterministic (seeded) synthetic dataset is in `src/data/generate.ts`.
 | **Works offline / low-network** | 100% client-side; PWA service-worker precache; zero runtime network calls |
 | **Mock / simulated datasets** | Seeded generator produces stable, realistic multi-sector data |
 | **No sensitive personal data** | Uses only enterprise-level aggregate signals (e.g. UPI *transaction counts* as a proxy), never personal transaction detail |
-| **Multilingual (optional)** | English + Hindi, one-tap toggle |
+| **Multilingual (optional)** | English + the top 10 Indian languages, one-tap selector |
 | **Sector-specific risk** | Dairy, poultry, food processing, handicrafts, rural retail — each with its own seasonality, market & climate profile |
 | **Climate & market risk** | Modelled as first-class risk drivers and forecast adjustments |
 
