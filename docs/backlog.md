@@ -23,3 +23,4 @@ One line per item: `[severity][area] what's wrong — pointer`.
 - [med][integration] Live weather is wired (Open-Meteo, keyless) but the fetch path is unverified in this headless env — QA in a browser (online + airplane-mode). (src/services/weather.ts)
 - [med][integration] Mandi/commodity prices (Agmarknet / data.gov.in) not yet wired — add a market signal (bundled snapshot + optional VITE_DATA_GOV_KEY) mirroring LiveWeather. (src/services/market.ts — to build)
 - [low][engine] Weather is shown as an additive advisory; optionally feed live climate stress into risk.ts as a small, clearly-labelled adjustment (kept off by default to preserve deterministic demo).
+- [med][integration] Market signal pulls live Agmarknet prices (data.gov.in) for 6 sectors that map to a mandi commodity (maize/paddy/wheat/tomato/onion); the other 9 use a labelled snapshot — extend the commodity map + verify live path with a real VITE_DATA_GOV_KEY. (src/services/market.ts)

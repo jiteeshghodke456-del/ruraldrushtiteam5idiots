@@ -8,6 +8,7 @@ import { SECTORS } from '../../data/sectors';
 import { Card, RiskPill, RISK, ScoreGauge, SectionTitle } from '../../components/ui';
 import { CashFlowChart, IncomeExpenseChart } from '../../components/charts';
 import { LiveWeather } from '../../components/LiveWeather';
+import { LiveMarket } from '../../components/LiveMarket';
 import { inr, inrCompact } from '../../lib/format';
 import type { RiskBand, Suggestion } from '../../lib/types';
 
@@ -127,6 +128,7 @@ export function EnterpriseDetail() {
           )}
 
           <LiveWeather e={e} />
+          <LiveMarket sector={e.sector} />
 
           <Card className={`p-5 ring-1 ring-${creditColor}-200`}>
             <SectionTitle>Credit readiness</SectionTitle>

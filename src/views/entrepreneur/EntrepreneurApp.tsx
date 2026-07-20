@@ -7,6 +7,7 @@ import { wt } from '../../i18n/wizard';
 import { SECTORS } from '../../data/sectors';
 import { Card } from '../../components/ui';
 import { LiveWeather } from '../../components/LiveWeather';
+import { LiveMarket } from '../../components/LiveMarket';
 import { CashFlowChart } from '../../components/charts';
 import { inr, inrCompact } from '../../lib/format';
 import type { RiskBand } from '../../lib/types';
@@ -85,8 +86,11 @@ export function EntrepreneurApp() {
         </Card>
       )}
 
-      {/* Live climate signal */}
-      <LiveWeather e={e} />
+      {/* Live climate + market signals */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <LiveWeather e={e} />
+        <LiveMarket sector={e.sector} />
+      </div>
 
       {/* Suggestions */}
       <Card className="p-4">
