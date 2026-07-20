@@ -7,6 +7,7 @@ import { SECTOR_LIST } from '../../data/sectors';
 import { enterpriseFromEntry, type EntryInput } from '../../data/entry';
 import { useStore } from '../../lib/store';
 import { speak } from '../../services/speech';
+import { sbEnabled, sbUpsertKyc } from '../../services/supabase';
 import { inr, inrCompact } from '../../lib/format';
 import type { EntityType, Sector } from '../../lib/types';
 import {
@@ -67,6 +68,7 @@ export function Onboarding() {
       localStorage.setItem('drishti.kyc.' + id, JSON.stringify({ age, gender, family, mobile, years, assets }));
     } catch { /* ignore */ }
     addEnterprise(enterpriseFromEntry(input, id));
+    if (sbEnabled()) sbUpsertKyc(id, { age, gender, family, mobile, years, assets });
     nav('/me');
   };
 

@@ -77,7 +77,7 @@ export async function getLiveMarketSignal(sector: Sector): Promise<MarketSignal 
   if (cache && Date.now() - cache.at < TTL_MS) return cache.v;
 
   const commodity = COMMODITY[sector];
-  const apiKey = import.meta.env.VITE_DATA_GOV_KEY;
+  const apiKey = ((import.meta as any).env ?? {}).VITE_DATA_GOV_KEY as string | undefined;
   const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
   if (!commodity || !apiKey || offline) return getMarketSignal(sector);
 

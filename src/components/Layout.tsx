@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
-import { LayoutDashboard, Building2, Smartphone, Wifi, WifiOff, Languages } from 'lucide-react';
+import { LayoutDashboard, Building2, Smartphone, Wifi, WifiOff, Languages, Cloud, Loader2 } from 'lucide-react';
 import { useI18n, LANGUAGES, Lang } from '../i18n/i18n';
+import { useStore } from '../lib/store';
 
 function useOnline() {
   const [online, setOnline] = useState(() => navigator.onLine);
@@ -16,6 +17,7 @@ function useOnline() {
 export function Layout() {
   const online = useOnline();
   const { lang, setLang, t } = useI18n();
+  const { backend, syncing } = useStore();
   const navCls = ({ isActive }: { isActive: boolean }) =>
     `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
       isActive ? 'bg-brand-700 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
@@ -50,6 +52,11 @@ export function Layout() {
                 ))}
               </select>
             </label>
+            {backend && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-1 text-[11px] font-semibold text-brand-700" title="Connected to Supabase backend">
+                {syncing ? <Loader2 size={12} className="animate-spin" /> : <Cloud size={12} />} {syncing ? 'Syncing' : 'Cloud'}
+              </span>
+            )}
             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold ${online ? 'bg-slate-100 text-slate-500' : 'bg-emerald-50 text-emerald-700'}`}
               title="Works fully offline — no data leaves the device">
               {online ? <Wifi size={12} /> : <WifiOff size={12} />}
